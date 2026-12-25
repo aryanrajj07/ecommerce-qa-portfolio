@@ -1,0 +1,28 @@
+application:
+  name: "Automation Exercise E-Commerce QA"
+  base_url: "https://automationexercise.com"
+  ae_api_base_url: "https://automationexercise.com/api"
+  fakestore_api_base_url: "https://fakestoreapi.com"
+
+browser:
+  name: "chrome"
+  headless: true
+  window_size: "1920,1080"
+  explicit_wait: 15
+  page_load_timeout: 30
+  screenshot_on_failure: true
+
+database:
+  engine: "auto" # "mysql", "sqlite", or "auto" (prefers mysql, falls back to sqlite)
+  host: "127.0.0.1"
+  port: 3306
+  name: "ecommerce_qa"
+  user: "qa_user"
+  password: "qa_password"
+  sqlite_path: "database/ecommerce_qa_local.db"
+
+reporting:
+  html_report: "reports/html/report.html"
+  allure_results: "reports/allure-results"
+  screenshots_dir: "reports/screenshots"
+  logs_dir: "reports/logs"

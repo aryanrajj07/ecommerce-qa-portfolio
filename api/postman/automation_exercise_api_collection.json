@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "E-Commerce QA - Automation Exercise API",
+    "description": "Official public REST endpoints of automationexercise.com for products, brands, search, login verification, and user account management.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "aeApiBaseUrl", "value": "https://automationexercise.com/api" }
+  ],
+  "item": [
+    {
+      "name": "GET All Products List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+              "const json = pm.response.json();",
+              "pm.test('responseCode is 200', () => pm.expect(json.responseCode).to.eql(200));",
+              "pm.test('Contains products array', () => pm.expect(json.products).to.be.an('array').that.is.not.empty);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{aeApiBaseUrl}}/productsList", "host": ["{{aeApiBaseUrl}}"], "path": ["productsList"] }
+      }
+    },
+    {
+      "name": "POST Products List (Negative - 405)",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{aeApiBaseUrl}}/productsList", "host": ["{{aeApiBaseUrl}}"], "path": ["productsList"] }
+      }
+    },
+    {
+      "name": "GET All Brands List",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{aeApiBaseUrl}}/brandsList", "host": ["{{aeApiBaseUrl}}"], "path": ["brandsList"] }
+      }
+    },
+    {
+      "name": "POST Search Product",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "search_product", "value": "top", "type": "text" }]
+        },
+        "url": { "raw": "{{aeApiBaseUrl}}/searchProduct", "host": ["{{aeApiBaseUrl}}"], "path": ["searchProduct"] }
+      }
+    },
+    {
+      "name": "POST Search Product Missing Param (Negative - 400)",
+      "request": {
+        "method": "POST",
+        "url": { "raw": "{{aeApiBaseUrl}}/searchProduct", "host": ["{{aeApiBaseUrl}}"], "path": ["searchProduct"] }
+      }
+    },
+    {
+      "name": "POST Verify Login (Invalid)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "email", "value": "invalid_qa@example.test", "type": "text" },
+            { "key": "password", "value": "wrongpass", "type": "text" }
+          ]
+        },
+        "url": { "raw": "{{aeApiBaseUrl}}/verifyLogin", "host": ["{{aeApiBaseUrl}}"], "path": ["verifyLogin"] }
+      }
+    }
+  ]
+}

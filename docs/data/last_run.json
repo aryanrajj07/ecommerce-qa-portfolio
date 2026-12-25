@@ -1,0 +1,471 @@
+{
+  "generated_at": "2026-12-25 12:12 UTC",
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "broken": 0,
+  "skipped": 0,
+  "pass_rate": 100.0,
+  "total_duration_sec": 115.43,
+  "tests": [
+    {
+      "name": "test_get_all_brands_list",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_get_all_brands_list",
+      "feature": "API - Automation Exercise Backend",
+      "story": "GET All Brands List",
+      "status": "passed",
+      "duration_ms": 891,
+      "message": ""
+    },
+    {
+      "name": "test_get_all_products_list",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_get_all_products_list",
+      "feature": "API - Automation Exercise Backend",
+      "story": "GET All Products List",
+      "status": "passed",
+      "duration_ms": 961,
+      "message": ""
+    },
+    {
+      "name": "test_post_products_list_returns_405_in_body",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_post_products_list_returns_405_in_body",
+      "feature": "API - Automation Exercise Backend",
+      "story": "Negative - POST to Products List Not Supported",
+      "status": "passed",
+      "duration_ms": 504,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_api[tshirt]",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_search_product_api",
+      "feature": "API - Automation Exercise Backend",
+      "story": "POST Search Product",
+      "status": "passed",
+      "duration_ms": 1101,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_api[jean]",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_search_product_api",
+      "feature": "API - Automation Exercise Backend",
+      "story": "POST Search Product",
+      "status": "passed",
+      "duration_ms": 474,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_api[top]",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_search_product_api",
+      "feature": "API - Automation Exercise Backend",
+      "story": "POST Search Product",
+      "status": "passed",
+      "duration_ms": 1208,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_missing_param_returns_400",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_search_product_missing_param_returns_400",
+      "feature": "API - Automation Exercise Backend",
+      "story": "Negative - Search Product Without Parameter",
+      "status": "passed",
+      "duration_ms": 394,
+      "message": ""
+    },
+    {
+      "name": "test_user_account_api_crud_lifecycle",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_user_account_api_crud_lifecycle",
+      "feature": "API - Automation Exercise Backend",
+      "story": "Full Account API Lifecycle: Create -> Verify -> Get -> Update -> Delete",
+      "status": "passed",
+      "duration_ms": 2589,
+      "message": ""
+    },
+    {
+      "name": "test_verify_login_invalid_user",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_verify_login_invalid_user",
+      "feature": "API - Automation Exercise Backend",
+      "story": "Negative - Verify Login Invalid Credentials",
+      "status": "passed",
+      "duration_ms": 440,
+      "message": ""
+    },
+    {
+      "name": "test_verify_login_missing_params",
+      "full_name": "tests.api.test_automation_exercise_api.TestAutomationExerciseAPI#test_verify_login_missing_params",
+      "feature": "API - Automation Exercise Backend",
+      "story": "Negative - Verify Login Missing Email",
+      "status": "passed",
+      "duration_ms": 571,
+      "message": ""
+    },
+    {
+      "name": "test_auth_login_invalid_credentials_rejected",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_auth_login_invalid_credentials_rejected",
+      "feature": "API - Fake Store Practice Service",
+      "story": "Negative - Invalid Login Credentials",
+      "status": "passed",
+      "duration_ms": 284,
+      "message": ""
+    },
+    {
+      "name": "test_create_product_post",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_create_product_post",
+      "feature": "API - Fake Store Practice Service",
+      "story": "POST Create Product",
+      "status": "passed",
+      "duration_ms": 185,
+      "message": ""
+    },
+    {
+      "name": "test_delete_product",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_delete_product",
+      "feature": "API - Fake Store Practice Service",
+      "story": "DELETE Product",
+      "status": "passed",
+      "duration_ms": 185,
+      "message": ""
+    },
+    {
+      "name": "test_get_all_products_valid_schema",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_get_all_products_valid_schema",
+      "feature": "API - Fake Store Practice Service",
+      "story": "GET All Products & Schema Validation",
+      "status": "passed",
+      "duration_ms": 910,
+      "message": ""
+    },
+    {
+      "name": "test_get_carts_list",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_get_carts_list",
+      "feature": "API - Fake Store Practice Service",
+      "story": "GET Carts",
+      "status": "passed",
+      "duration_ms": 303,
+      "message": ""
+    },
+    {
+      "name": "test_get_categories_and_filter",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_get_categories_and_filter",
+      "feature": "API - Fake Store Practice Service",
+      "story": "GET Product Categories",
+      "status": "passed",
+      "duration_ms": 368,
+      "message": ""
+    },
+    {
+      "name": "test_get_nonexistent_product",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_get_nonexistent_product",
+      "feature": "API - Fake Store Practice Service",
+      "story": "Negative - Non-Existent Product",
+      "status": "passed",
+      "duration_ms": 181,
+      "message": ""
+    },
+    {
+      "name": "test_get_products_with_limit_and_sort",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_get_products_with_limit_and_sort",
+      "feature": "API - Fake Store Practice Service",
+      "story": "GET Limit & Sort Query Params",
+      "status": "passed",
+      "duration_ms": 184,
+      "message": ""
+    },
+    {
+      "name": "test_get_single_product_by_id",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_get_single_product_by_id",
+      "feature": "API - Fake Store Practice Service",
+      "story": "GET Single Product",
+      "status": "passed",
+      "duration_ms": 191,
+      "message": ""
+    },
+    {
+      "name": "test_partial_update_product_patch",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_partial_update_product_patch",
+      "feature": "API - Fake Store Practice Service",
+      "story": "PATCH Partially Update Product",
+      "status": "passed",
+      "duration_ms": 190,
+      "message": ""
+    },
+    {
+      "name": "test_update_product_put",
+      "full_name": "tests.api.test_fakestore_api.TestFakeStoreAPI#test_update_product_put",
+      "feature": "API - Fake Store Practice Service",
+      "story": "PUT Update Product",
+      "status": "passed",
+      "duration_ms": 185,
+      "message": ""
+    },
+    {
+      "name": "test_all_products_belong_to_valid_category",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_all_products_belong_to_valid_category",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Product Catalog Completeness",
+      "status": "passed",
+      "duration_ms": 0,
+      "message": ""
+    },
+    {
+      "name": "test_cancelled_orders_are_refunded",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_cancelled_orders_are_refunded",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Refund Business Rule",
+      "status": "passed",
+      "duration_ms": 1,
+      "message": ""
+    },
+    {
+      "name": "test_cart_items_reference_valid_users_and_products",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_cart_items_reference_valid_users_and_products",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Cart Referential Integrity",
+      "status": "passed",
+      "duration_ms": 0,
+      "message": ""
+    },
+    {
+      "name": "test_core_tables_are_populated",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_core_tables_are_populated",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Seed Data Presence",
+      "status": "passed",
+      "duration_ms": 1,
+      "message": ""
+    },
+    {
+      "name": "test_duplicate_email_insert_raises_integrity_error",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_duplicate_email_insert_raises_integrity_error",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Constraint Enforcement - Duplicate Email Rejected",
+      "status": "passed",
+      "duration_ms": 1,
+      "message": ""
+    },
+    {
+      "name": "test_insert_update_delete_user_transaction",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_insert_update_delete_user_transaction",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "CRUD Persistence & Rollback Safety",
+      "status": "passed",
+      "duration_ms": 1,
+      "message": ""
+    },
+    {
+      "name": "test_no_duplicate_user_emails",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_no_duplicate_user_emails",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Uniqueness Check",
+      "status": "passed",
+      "duration_ms": 0,
+      "message": ""
+    },
+    {
+      "name": "test_no_invalid_product_prices_or_negative_stock",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_no_invalid_product_prices_or_negative_stock",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Product Data Quality",
+      "status": "passed",
+      "duration_ms": 1,
+      "message": ""
+    },
+    {
+      "name": "test_order_totals_match_sum_of_order_items",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_order_totals_match_sum_of_order_items",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Order Financial Integrity",
+      "status": "passed",
+      "duration_ms": 0,
+      "message": ""
+    },
+    {
+      "name": "test_payment_amount_matches_order_total",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_payment_amount_matches_order_total",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Payment Reconciliation",
+      "status": "passed",
+      "duration_ms": 0,
+      "message": ""
+    },
+    {
+      "name": "test_product_skus_are_unique",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_product_skus_are_unique",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "No Duplicate SKUs",
+      "status": "passed",
+      "duration_ms": 0,
+      "message": ""
+    },
+    {
+      "name": "test_user_order_history_query",
+      "full_name": "tests.db.test_database_validation.TestDatabaseValidation#test_user_order_history_query",
+      "feature": "Database Validation (MySQL / SQLite Mirror)",
+      "story": "Order History Aggregation",
+      "status": "passed",
+      "duration_ms": 1,
+      "message": ""
+    },
+    {
+      "name": "test_complete_ecommerce_order_placement",
+      "full_name": "tests.e2e.test_order_journey.TestOrderJourney#test_complete_ecommerce_order_placement",
+      "feature": "End-to-End Purchase Flow",
+      "story": "Register -> Search -> Cart -> Checkout -> Place Order -> Invoice -> Cleanup",
+      "status": "passed",
+      "duration_ms": 19050,
+      "message": ""
+    },
+    {
+      "name": "test_login_with_invalid_credentials[nonexistent_user_qa@example.test-WrongPass123!]",
+      "full_name": "tests.ui.test_auth.TestAuthentication#test_login_with_invalid_credentials",
+      "feature": "Authentication",
+      "story": "Negative Login",
+      "status": "passed",
+      "duration_ms": 1790,
+      "message": ""
+    },
+    {
+      "name": "test_login_with_invalid_credentials[invalid_account_qa@example.test-Invalid@999]",
+      "full_name": "tests.ui.test_auth.TestAuthentication#test_login_with_invalid_credentials",
+      "feature": "Authentication",
+      "story": "Negative Login",
+      "status": "passed",
+      "duration_ms": 1688,
+      "message": ""
+    },
+    {
+      "name": "test_register_login_logout_and_delete_user",
+      "full_name": "tests.ui.test_auth.TestAuthentication#test_register_login_logout_and_delete_user",
+      "feature": "Authentication",
+      "story": "User Registration & Cleanup",
+      "status": "passed",
+      "duration_ms": 15375,
+      "message": ""
+    },
+    {
+      "name": "test_register_with_existing_email_shows_error",
+      "full_name": "tests.ui.test_auth.TestAuthentication#test_register_with_existing_email_shows_error",
+      "feature": "Authentication",
+      "story": "Duplicate Registration Validation",
+      "status": "passed",
+      "duration_ms": 17216,
+      "message": ""
+    },
+    {
+      "name": "test_add_multiple_products_to_cart",
+      "full_name": "tests.ui.test_cart.TestShoppingCart#test_add_multiple_products_to_cart",
+      "feature": "Shopping Cart",
+      "story": "Add Multiple Products",
+      "status": "passed",
+      "duration_ms": 6200,
+      "message": ""
+    },
+    {
+      "name": "test_add_product_with_custom_quantity_calculates_total",
+      "full_name": "tests.ui.test_cart.TestShoppingCart#test_add_product_with_custom_quantity_calculates_total",
+      "feature": "Shopping Cart",
+      "story": "Custom Quantity & Line Total Calculation",
+      "status": "passed",
+      "duration_ms": 4490,
+      "message": ""
+    },
+    {
+      "name": "test_guest_checkout_prompts_login_or_register",
+      "full_name": "tests.ui.test_cart.TestShoppingCart#test_guest_checkout_prompts_login_or_register",
+      "feature": "Shopping Cart",
+      "story": "Guest Checkout Prompt",
+      "status": "passed",
+      "duration_ms": 3442,
+      "message": ""
+    },
+    {
+      "name": "test_remove_product_empties_cart",
+      "full_name": "tests.ui.test_cart.TestShoppingCart#test_remove_product_empties_cart",
+      "feature": "Shopping Cart",
+      "story": "Remove From Cart",
+      "status": "passed",
+      "duration_ms": 4078,
+      "message": ""
+    },
+    {
+      "name": "test_all_products_page_loads",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_all_products_page_loads",
+      "feature": "Product Catalog",
+      "story": "All Products List",
+      "status": "passed",
+      "duration_ms": 2102,
+      "message": ""
+    },
+    {
+      "name": "test_filter_products_by_brand",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_filter_products_by_brand",
+      "feature": "Product Catalog",
+      "story": "Brand Filtering",
+      "status": "passed",
+      "duration_ms": 3202,
+      "message": ""
+    },
+    {
+      "name": "test_filter_products_by_women_dress_category",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_filter_products_by_women_dress_category",
+      "feature": "Product Catalog",
+      "story": "Category Filtering",
+      "status": "passed",
+      "duration_ms": 3287,
+      "message": ""
+    },
+    {
+      "name": "test_home_page_displays_featured_products",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_home_page_displays_featured_products",
+      "feature": "Product Catalog",
+      "story": "Home Page Load",
+      "status": "passed",
+      "duration_ms": 3691,
+      "message": ""
+    },
+    {
+      "name": "test_product_detail_page_shows_complete_metadata",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_product_detail_page_shows_complete_metadata",
+      "feature": "Product Catalog",
+      "story": "Product Details",
+      "status": "passed",
+      "duration_ms": 2654,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_returns_matching_results[Top]",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_search_product_returns_matching_results",
+      "feature": "Product Catalog",
+      "story": "Product Search",
+      "status": "passed",
+      "duration_ms": 4933,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_returns_matching_results[Jeans]",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_search_product_returns_matching_results",
+      "feature": "Product Catalog",
+      "story": "Product Search",
+      "status": "passed",
+      "duration_ms": 3712,
+      "message": ""
+    },
+    {
+      "name": "test_search_product_returns_matching_results[Dress]",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_search_product_returns_matching_results",
+      "feature": "Product Catalog",
+      "story": "Product Search",
+      "status": "passed",
+      "duration_ms": 3525,
+      "message": ""
+    },
+    {
+      "name": "test_search_with_nonsense_keyword_returns_empty",
+      "full_name": "tests.ui.test_products.TestProductsCatalog#test_search_with_nonsense_keyword_returns_empty",
+      "feature": "Product Catalog",
+      "story": "Negative Search",
+      "status": "passed",
+      "duration_ms": 2693,
+      "message": ""
+    }
+  ]
+}

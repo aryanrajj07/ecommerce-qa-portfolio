@@ -1,0 +1,26 @@
+# Core Testing Framework
+pytest==8.3.5
+pytest-html==4.1.1
+pytest-xdist==3.6.1
+pytest-rerunfailures==15.0
+
+# UI Automation
+selenium==4.29.0
+webdriver-manager==4.0.2
+
+# API Automation & Schema Validation
+requests==2.32.3
+jsonschema==4.23.0
+
+# Database Testing (MySQL + SQLite fallback built-in)
+PyMySQL==1.1.1
+cryptography==44.0.2
+
+# Reporting
+allure-pytest==2.13.5
+
+# Utilities, Test Data, Config & Excel Documentation
+Faker==36.1.1
+PyYAML==6.0.2
+python-dotenv==1.0.1
+openpyxl==3.1.5

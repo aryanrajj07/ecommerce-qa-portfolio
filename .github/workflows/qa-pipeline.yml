@@ -1,0 +1,158 @@
+name: E-Commerce QA CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 6 * * *' # Daily regression check at 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Suite marker to execute'
+        required: false
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - api
+          - db
+          - ui
+          - regression
+          - all
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  qa-tests:
+    name: Run Pytest (MySQL + API + Selenium)
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root_qa_password
+          MYSQL_DATABASE: ecommerce_qa
+          MYSQL_USER: qa_user
+          MYSQL_PASSWORD: qa_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -u qa_user -pqa_password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DB_ENGINE: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: ecommerce_qa
+      DB_USER: qa_user
+      DB_PASSWORD: qa_password
+      HEADLESS: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Seed MySQL 8.0 Database
+        run: |
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_qa_password < database/schema.sql
+          mysql -h 127.0.0.1 -P 3306 -u root -proot_qa_password < database/seed_data.sql
+
+      - name: Install Allure CLI
+        run: |
+          curl -sSL https://github.com/allure-framework/allure2/releases/download/2.32.0/allure-2.32.0.tgz | tar -xz -C /opt/
+          sudo ln -s /opt/allure-2.32.0/bin/allure /usr/local/bin/allure
+          allure --version
+
+      - name: Run DB Validation Suite (MySQL 8.0)
+        if: ${{ inputs.test_suite == '' || inputs.test_suite == 'smoke' || inputs.test_suite == 'db' || inputs.test_suite == 'all' || inputs.test_suite == 'regression' }}
+        run: |
+          pytest tests/db --db-engine=mysql --html=reports/html/db-report.html --self-contained-html --alluredir=reports/allure-results
+
+      - name: Run API Automation Suite (Fake Store + Automation Exercise)
+        if: ${{ inputs.test_suite == '' || inputs.test_suite == 'smoke' || inputs.test_suite == 'api' || inputs.test_suite == 'all' || inputs.test_suite == 'regression' }}
+        continue-on-error: true
+        run: |
+          pytest tests/api --html=reports/html/api-report.html --self-contained-html --alluredir=reports/allure-results
+
+      - name: Run UI Selenium Smoke Tests (Headless Chrome)
+        if: ${{ inputs.test_suite == '' || inputs.test_suite == 'smoke' || inputs.test_suite == 'ui' || inputs.test_suite == 'all' || inputs.test_suite == 'regression' }}
+        continue-on-error: true
+        run: |
+          MARKER="${{ inputs.test_suite == 'regression' && 'ui' || inputs.test_suite == 'ui' && 'ui' || 'ui and smoke' }}"
+          pytest -m "$MARKER" --headless=true --html=reports/html/ui-report.html --self-contained-html --alluredir=reports/allure-results
+
+      - name: Build Execution Summary JSON for Live Dashboard
+        if: always()
+        run: |
+          python scripts/generate_run_summary.py
+
+      - name: Generate Allure HTML Report
+        if: always()
+        run: |
+          allure generate reports/allure-results --clean -o reports/allure-report || true
+
+      - name: Prepare GitHub Pages Bundle
+        if: always()
+        run: |
+          mkdir -p _site/reports/allure _site/reports/html
+          cp -r docs/* _site/
+          if [ -d "reports/allure-report" ]; then cp -r reports/allure-report/* _site/reports/allure/; fi
+          cp reports/html/*.html _site/reports/html/ 2>/dev/null || true
+
+      - name: Upload Test Reports & Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-test-reports
+          path: |
+            reports/html/
+            reports/allure-report/
+            reports/screenshots/
+            reports/logs/
+          retention-days: 14
+
+      - name: Upload GitHub Pages Artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy-pages:
+    name: Deploy Live QA Dashboard to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: qa-tests
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

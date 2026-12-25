@@ -1,0 +1,9 @@
+{
+  "id": "qa-ecommerce-env-001",
+  "name": "E-Commerce QA Environment",
+  "values": [
+    { "key": "baseUrl", "value": "https://fakestoreapi.com", "type": "default", "enabled": true },
+    { "key": "aeApiBaseUrl", "value": "https://automationexercise.com/api", "type": "default", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

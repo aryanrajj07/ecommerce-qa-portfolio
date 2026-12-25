@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# Environment & Secrets
+.env
+*.local.env
+
+# Test Artifacts & Temporary Reports (keep sample/docs reports separately)
+reports/allure-results/
+reports/allure-report/
+reports/html/*.html
+reports/screenshots/*.png
+reports/logs/*.log
+*.sqlite
+*.db
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

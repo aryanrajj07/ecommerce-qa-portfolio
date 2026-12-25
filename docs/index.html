@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce QA Automation Portfolio Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 24px 24px;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-title { margin: 0 0 6px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .hero-sub { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 720px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .quick-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+    main { padding: 24px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+    .kpi-note { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .kpi.success .kpi-value { color: var(--success); }
+    .kpi.accent .kpi-value { color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--ink); }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; }
+    .card h3 { margin: 14px 0 8px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .arch-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .arch-box strong { display: block; font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+    .arch-box span { font-size: 12.5px; color: var(--muted); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filters input, .filters select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .filters input { min-width: 240px; flex: 1; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; white-space: nowrap; }
+    tr:hover td { background: #f8fafc; }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tag-passed, .tag-low { background: var(--success-soft); color: var(--success); }
+    .tag-failed, .tag-broken, .tag-critical { background: var(--danger-soft); color: var(--danger); }
+    .tag-high, .tag-skipped, .tag-retest { background: var(--warn-soft); color: var(--warn); }
+    .tag-medium, .tag-auto, .tag-open { background: var(--accent-soft); color: var(--accent); }
+    .tag-manual { background: #f1f5f9; color: #475569; }
+
+    .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; }
+    .bar-label { width: 165px; flex-shrink: 0; font-weight: 500; }
+    .bar-track { flex: 1; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .bar-fill.green { background: var(--success); }
+    .bar-count { width: 70px; text-align: right; color: var(--muted); font-size: 12px; }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .notice {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">E-Commerce QA Automation Portfolio</h1>
+          <p class="hero-sub">
+            End-to-end Quality Engineering showcase covering Manual Testing, Python + Selenium WebDriver (POM),
+            Pytest, Postman + Requests API testing, MySQL database validation, Jira defects, Allure reports, and GitHub Actions CI/CD.
+          </p>
+          <div class="badge-row">
+            <span class="pill">AUT: Automation Exercise</span>
+            <span class="pill">CRUD API: Fake Store API</span>
+            <span class="pill">DB: MySQL 8.0 (Simulated)</span>
+            <span class="pill">CI/CD: GitHub Actions</span>
+            <span class="pill">Reports: Allure + HTML</span>
+          </div>
+        </div>
+        <div class="quick-links">
+          <a class="btn btn-primary" href="./manual_testing/ECommerce_QA_Test_Cases.xlsx" download>Download Excel (.xlsx)</a>
+          <a class="btn btn-ghost" href="./reports/allure/index.html" target="_blank">Allure Report</a>
+          <a class="btn btn-ghost" href="./TEST_PLAN.md" target="_blank">Test Plan</a>
+          <a class="btn btn-ghost" href="./jira/SAMPLE_BUG_REPORTS.md" target="_blank">Jira Defects</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="load-warning" class="notice" style="display:none;"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi accent">
+        <div class="kpi-label">Test Cases</div>
+        <div class="kpi-value" id="kpi-tcs">—</div>
+        <div class="kpi-note">Excel &amp; JSON synced</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Scenarios</div>
+        <div class="kpi-value" id="kpi-scenarios">—</div>
+        <div class="kpi-note">Across 12 modules</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Requirements</div>
+        <div class="kpi-value" id="kpi-reqs">—</div>
+        <div class="kpi-note">FR-01 to NFR-03</div>
+      </div>
+      <div class="kpi accent">
+        <div class="kpi-label">Last Run Total</div>
+        <div class="kpi-value" id="kpi-run-total">—</div>
+        <div class="kpi-note" id="kpi-run-time">Awaiting execution data</div>
+      </div>
+      <div class="kpi success">
+        <div class="kpi-label">Pass Rate</div>
+        <div class="kpi-value" id="kpi-pass-rate">—</div>
+        <div class="kpi-note" id="kpi-run-breakdown">From Allure results</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Jira Defects</div>
+        <div class="kpi-value" id="kpi-defects">—</div>
+        <div class="kpi-note">Real quirks + 1 demo</div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Architecture</button>
+      <button class="tab-btn" data-tab="testcases">Manual Test Cases</button>
+      <button class="tab-btn" data-tab="execution">Automated Execution</button>
+      <button class="tab-btn" data-tab="defects">Jira Defect Log</button>
+      <button class="tab-btn" data-tab="requirements">Requirements &amp; RTM</button>
+      <button class="tab-btn" data-tab="deploy">Run &amp; Deploy Live</button>
+    </nav>
+
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card">
+        <h2>QA Technology Architecture</h2>
+        <div class="arch-grid">
+          <div class="arch-box">
+            <strong>1. Manual QA &amp; Jira</strong>
+            <span>84 detailed test cases, 35 scenarios, Master Test Plan, RTM, Excel dashboard (.xlsx), Jira CSV import.</span>
+          </div>
+          <div class="arch-box">
+            <strong>2. UI Automation (POM)</strong>
+            <span>Python 3.12 + Selenium WebDriver + Pytest Page Object Model targeting automationexercise.com with auto screenshots.</span>
+          </div>
+          <div class="arch-box">
+            <strong>3. API Testing</strong>
+            <span>Postman v2.1 collections + automated Python Requests &amp; JSON Schema tests for Fake Store &amp; Automation Exercise APIs.</span>
+          </div>
+          <div class="arch-box">
+            <strong>4. Database Testing</strong>
+            <span>Simulated MySQL 8.0 schema, seed data, Docker Compose, SQL validation library, and SQLite zero-setup fallback.</span>
+          </div>
+          <div class="arch-box">
+            <strong>5. Reporting &amp; CI/CD</strong>
+            <span>GitHub Actions pipeline with MySQL service container, headless Chrome, Allure Report, self-contained HTML, &amp; GitHub Pages.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Coverage by Module (Total vs Automated Mapped)</h2>
+        <div id="module-bars"></div>
+      </div>
+    </section>
+
+    <section id="tab-testcases" class="tab-panel">
+      <div class="card">
+        <h2>Interactive Test Case Repository</h2>
+        <div class="filters">
+          <input id="tc-search" type="search" placeholder="Search TC ID, title, steps, or pytest function..." />
+          <select id="tc-module"><option value="">All Modules</option></select>
+          <select id="tc-priority">
+            <option value="">All Priorities</option>
+            <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+          </select>
+          <select id="tc-auto">
+            <option value="">All Types</option>
+            <option value="Automated">Automated</option>
+            <option value="Manual">Manual Only</option>
+          </select>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;" id="tc-count-label"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TC ID</th><th>Module</th><th>Test Title</th><th>Steps</th>
+                <th>Expected Result</th><th>Priority</th><th>Automation</th>
+              </tr>
+            </thead>
+            <tbody id="tc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-execution" class="tab-panel">
+      <div class="card">
+        <h2>Latest Automated Test Execution</h2>
+        <div class="filters">
+          <input id="exec-search" type="search" placeholder="Filter by test name, feature, or story..." />
+          <select id="exec-status">
+            <option value="">All Statuses</option>
+            <option value="passed">Passed</option>
+            <option value="failed">Failed</option>
+            <option value="broken">Broken</option>
+            <option value="skipped">Skipped</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Test Name</th><th>Feature</th><th>Story</th><th>Status</th><th>Duration</th></tr>
+            </thead>
+            <tbody id="exec-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-defects" class="tab-panel">
+      <div class="card">
+        <h2>Jira Defect Log &amp; Observed Application Quirks</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          Distinguishes real behaviors observed on the public practice apps from the simulated training defect used to demonstrate Jira workflow states.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Bug ID</th><th>Module</th><th>Summary</th><th>Severity</th><th>Priority</th><th>Status</th><th>Classification</th><th>Notes</th></tr>
+            </thead>
+            <tbody id="defect-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-requirements" class="tab-panel">
+      <div class="card">
+        <h2>Requirements Traceability Overview</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Req ID</th><th>Module</th><th>Requirement Summary</th><th>Priority</th><th>Verification Layers</th></tr>
+            </thead>
+            <tbody id="req-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-deploy" class="tab-panel">
+      <div class="card">
+        <h2>Run Locally (Zero Setup or Docker MySQL)</h2>
+        <pre># 1. Setup virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2. Optional: Start real MySQL 8.0 database via Docker
+docker compose up -d
+
+# 3. Run suites
+pytest tests/db --db-engine=auto        # Uses MySQL if running, SQLite mirror otherwise
+pytest tests/api                        # Fake Store API + Automation Exercise API
+pytest -m "ui and smoke" --headless=true
+pytest -m regression --headless=true
+
+# 4. Generate Excel workbook &amp; dashboard summary JSON
+python scripts/generate_test_workbook.py
+python scripts/generate_run_summary.py</pre>
+      </div>
+      <div class="card">
+        <h2>Publish Live on GitHub + GitHub Pages (Free!)</h2>
+        <pre># 1. Create a public repo on GitHub, then push this folder:
+git remote add origin https://github.com/&lt;your-username&gt;/ecommerce-qa-portfolio.git
+git branch -M main
+git push -u origin main
+
+# 2. In GitHub repo Settings → Pages → Source: select "GitHub Actions"
+# 3. Every push automatically runs MySQL + API + Selenium CI and publishes:
+#    - Live Dashboard: https://&lt;your-username&gt;.github.io/ecommerce-qa-portfolio/
+#    - Live Allure Report: https://&lt;your-username&gt;.github.io/ecommerce-qa-portfolio/reports/allure/</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    E-Commerce QA Automation Portfolio · Practice targets:
+    <a href="https://automationexercise.com" target="_blank">Automation Exercise</a> &amp;
+    <a href="https://fakestoreapi.com" target="_blank">Fake Store API</a> ·
+    MySQL database is a simulated QA environment.
+  </footer>
+
+  <script>
+    const state = { qa: null, run: null };
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function tagClass(val) {
+      const s = String(val || '').toLowerCase();
+      if (s.includes('passed') || s === 'low') return 'tag-passed';
+      if (s.includes('failed') || s.includes('broken') || s === 'critical') return 'tag-critical';
+      if (s === 'high' || s.includes('skip') || s.includes('retest')) return 'tag-high';
+      if (s.includes('automated')) return 'tag-auto';
+      if (s.includes('manual')) return 'tag-manual';
+      return 'tag-medium';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      const qa = state.qa;
+      const run = state.run;
+      if (qa) {
+        document.getElementById('kpi-tcs').textContent = qa.stats.test_cases;
+        document.getElementById('kpi-scenarios').textContent = qa.stats.scenarios;
+        document.getElementById('kpi-reqs').textContent = qa.stats.requirements;
+        document.getElementById('kpi-defects').textContent = qa.stats.defects;
+
+        // Module filter options
+        const modSel = document.getElementById('tc-module');
+        const mods = [...new Set(qa.test_cases.map(c => c.module))];
+        mods.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m; opt.textContent = m;
+          modSel.appendChild(opt);
+        });
+
+        // Module bars
+        const bars = document.getElementById('module-bars');
+        bars.innerHTML = mods.map(m => {
+          const total = qa.test_cases.filter(c => c.module === m).length;
+          const auto = qa.test_cases.filter(c => c.module === m && c.automation_status.startsWith('Automated')).length;
+          const pct = Math.min(100, Math.round((total / 14) * 100));
+          const autoPct = total ? Math.round((auto / total) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-label">${escapeHtml(m)}</div>
+              <div class="bar-track" title="${auto}/${total} automated">
+                <div class="bar-fill green" style="width:${autoPct}%"></div>
+              </div>
+              <div class="bar-count">${auto}/${total} auto</div>
+            </div>`;
+        }).join('');
+
+        // Requirements
+        document.getElementById('req-tbody').innerHTML = qa.requirements.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(r.id)}</strong></td>
+            <td>${escapeHtml(r.module)}</td>
+            <td>${escapeHtml(r.summary)}</td>
+            <td><span class="tag ${tagClass(r.priority)}">${escapeHtml(r.priority)}</span></td>
+            <td>${escapeHtml(r.layer)}</td>
+          </tr>`).join('');
+
+        // Defects
+        document.getElementById('defect-tbody').innerHTML = qa.defects.map(d => `
+          <tr>
+            <td><strong>${escapeHtml(d.id)}</strong></td>
+            <td>${escapeHtml(d.module)}</td>
+            <td>${escapeHtml(d.summary)}</td>
+            <td><span class="tag ${tagClass(d.severity)}">${escapeHtml(d.severity)}</span></td>
+            <td>${escapeHtml(d.priority)}</td>
+            <td><span class="tag ${tagClass(d.status)}">${escapeHtml(d.status)}</span></td>
+            <td><span class="tag ${d.classification.includes('Real') ? 'tag-open' : 'tag-manual'}">${escapeHtml(d.classification)}</span></td>
+            <td>${escapeHtml(d.notes)}</td>
+          </tr>`).join('');
+
+        renderTestCases();
+      }
+
+      if (run) {
+        document.getElementById('kpi-run-total').textContent = run.total;
+        document.getElementById('kpi-pass-rate').textContent = run.pass_rate + '%';
+        document.getElementById('kpi-run-time').textContent = `${run.total_duration_sec}s · ${run.generated_at}`;
+        document.getElementById('kpi-run-breakdown').textContent =
+          `${run.passed} passed · ${run.failed + run.broken} failed · ${run.skipped} skipped`;
+        renderExecution();
+      }
+    }
+
+    function renderTestCases() {
+      if (!state.qa) return;
+      const q = document.getElementById('tc-search').value.toLowerCase();
+      const mod = document.getElementById('tc-module').value;
+      const pri = document.getElementById('tc-priority').value;
+      const auto = document.getElementById('tc-auto').value;
+
+      const filtered = state.qa.test_cases.filter(c => {
+        if (mod && c.module !== mod) return false;
+        if (pri && c.priority !== pri) return false;
+        if (auto === 'Automated' && !c.automation_status.startsWith('Automated')) return false;
+        if (auto === 'Manual' && c.automation_status.startsWith('Automated')) return false;
+        if (q) {
+          const hay = `${c.tc_id} ${c.title} ${c.module} ${c.steps} ${c.automated_test}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('tc-count-label').textContent =
+        `Showing ${filtered.length} of ${state.qa.test_cases.length} test cases`;
+
+      document.getElementById('tc-tbody').innerHTML = filtered.map(c => `
+        <tr>
+          <td><strong>${escapeHtml(c.tc_id)}</strong><div style="font-size:11px;color:var(--muted)">${escapeHtml(c.req_id)}</div></td>
+          <td>${escapeHtml(c.module)}</td>
+          <td><strong>${escapeHtml(c.title)}</strong>${c.automated_test !== '-' ? `<div style="font-size:11px;color:var(--accent)">${escapeHtml(c.automated_test)}</div>` : ''}</td>
+          <td style="max-width:260px;font-size:12px;">${escapeHtml(c.steps)}</td>
+          <td style="max-width:240px;font-size:12px;">${escapeHtml(c.expected_result)}</td>
+          <td><span class="tag ${tagClass(c.priority)}">${escapeHtml(c.priority)}</span></td>
+          <td><span class="tag ${tagClass(c.automation_status)}">${escapeHtml(c.automation_status)}</span></td>
+        </tr>`).join('');
+    }
+
+    function renderExecution() {
+      if (!state.run) return;
+      const q = document.getElementById('exec-search').value.toLowerCase();
+      const st = document.getElementById('exec-status').value;
+      const rows = (state.run.tests || []).filter(t => {
+        if (st && t.status !== st) return false;
+        if (q) {
+          const hay = `${t.name} ${t.feature} ${t.story}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('exec-tbody').innerHTML = rows.map(t => `
+        <tr>
+          <td><code>${escapeHtml(t.name)}</code>${t.message ? `<div style="font-size:11.5px;color:var(--danger);margin-top:3px;">${escapeHtml(t.message)}</div>` : ''}</td>
+          <td>${escapeHtml(t.feature)}</td>
+          <td>${escapeHtml(t.story)}</td>
+          <td><span class="tag ${tagClass(t.status)}">${escapeHtml(t.status.toUpperCase())}</span></td>
+          <td>${(t.duration_ms / 1000).toFixed(2)}s</td>
+        </tr>`).join('');
+    }
+
+    ['tc-search', 'tc-module', 'tc-priority', 'tc-auto'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderTestCases);
+      document.getElementById(id).addEventListener('change', renderTestCases);
+    });
+    ['exec-search', 'exec-status'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderExecution);
+      document.getElementById(id).addEventListener('change', renderExecution);
+    });
+
+    async function init() {
+      try {
+        const [qaRes, runRes] = await Promise.all([
+          fetch('./data/qa_data.json'),
+          fetch('./data/last_run.json'),
+        ]);
+        if (qaRes.ok) state.qa = await qaRes.json();
+        if (runRes.ok) state.run = await runRes.json();
+        renderAll();
+      } catch (err) {
+        const warn = document.getElementById('load-warning');
+        warn.style.display = 'block';
+        warn.textContent = 'To view live JSON tables locally, serve docs/ via HTTP (e.g. "python -m http.server -d docs 8000") or publish directly on GitHub Pages.';
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
