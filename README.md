@@ -1,5 +1,6 @@
 # 🛒 E-Commerce QA Automation Portfolio Project
 
+[![Live QA Dashboard](https://img.shields.io/badge/Live%20Dashboard-GitHub%20Pages-059669?logo=githubpages&logoColor=white)](https://aryanrajj07.github.io/ecommerce-qa-portfolio/)
 [![CI/CD QA Pipeline](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/qa-pipeline.yml)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Selenium](https://img.shields.io/badge/Selenium-4.29-43B02A?logo=selenium&logoColor=white)](https://www.selenium.dev/)
@@ -127,7 +128,7 @@ python -m http.server -d docs 8000
 1. **Create a new GitHub repository** named `ecommerce-qa-portfolio` (public).
 2. **Push this project:**
    ```bash
-   git remote add origin https://github.com/<your-username>/ecommerce-qa-portfolio.git
+   git remote add origin https://github.com/aryanrajj07/ecommerce-qa-portfolio.git
    git branch -M main
    git push -u origin main
    ```
@@ -139,7 +140,7 @@ python -m http.server -d docs 8000
    - Run **API** and **Selenium headless Chrome** smoke tests
    - Generate **Allure** & **Pytest HTML** reports (uploaded as downloadable artifacts)
    - Publish your **interactive QA Portfolio Dashboard** live at:
-     `https://<your-username>.github.io/ecommerce-qa-portfolio/`
+     `https://aryanrajj07.github.io/ecommerce-qa-portfolio/`
 
 ---
 
